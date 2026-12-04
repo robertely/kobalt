@@ -214,7 +214,7 @@ ChapterHeader::ChapterHeader(QWidget *parent) : QPushButton(parent)
     setObjectName("readingMenu");
     readerStyle(this, "min-height:0;padding:0;");
     setUpdatesEnabled(false);
-    // The page handles taps on the strip, including the bookmark corner.
+    // The page handles taps on the strip, including both corner shortcuts.
     // On firmware 4 a touch on this button never became a click.
     setAttribute(Qt::WA_TransparentForMouseEvents);
 }
@@ -2491,13 +2491,17 @@ void Reader::tapPage(QPoint point, quint32 sourceTime)
         }
         return;
     }
-    // Enabled links win when their text overlaps the bookmark shortcut.
+    // Enabled links take priority over both corner shortcuts.
     if (!annotationMode && point.y() >= page->topHeight()
         && point.y() < page->height() - page->bottomHeight() && openLink(bodyPoint, true))
         return;
     if (features::enabled(preferences, features::Bookmarks) && bookmarks->available()
         && page->bookmarkCorner().contains(point)) {
         toggleBookmark();
+        return;
+    }
+    if (page->darkModeCorner().contains(point)) {
+        applyDarkMode(!session->state().value("dark_mode").toBool());
         return;
     }
     // A tap on the header strip opens the menus, like a tap on the title.

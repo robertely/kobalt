@@ -22,6 +22,7 @@ In Chapters, tap the three dots beside Close for publisher navigation.
   - Navigate can open as soon as a page turn completes.
 
 - By default, tap the left third of the page to go back, the right third to go forward and anywhere along the full-height middle strip or the title to open the menus. The Mac e-reader previews use the same tap zones.
+- Tap the top-left corner of the reading page to switch between light and dark mode. The top-right corner toggles a bookmark. Each shortcut covers the outer 33% of the page width and the top 120 pixels at 300 ppi.
 - When the basic reading menu is open, tap anywhere on the exposed page to close it and stay on the current page.
 - Swipe left or right to turn pages. For books whose EPUB spine declares right-to-left page progression, the left third advances and the right third goes back; horizontal swipes also reverse. Explicit Next and Previous actions, keyboard arrows and hardware page buttons keep their usual meanings.
 - By default, hardware page buttons follow Nickel's button mapping and its invert setting.
@@ -53,7 +54,7 @@ In Chapters, tap the three dots beside Close for publisher navigation.
   - Reversed uses the left third to go forward, the right third to go back and the middle third to open the menu, regardless of the book's page progression.
   - Top / bottom uses the top 40% to go back, the bottom 40% to go forward and the middle 20% to open the menu. One-handed turns forward when you tap outside the marked center menu zone. Swipe to go back or forward.
   - Choosing One-handed enables Swipes and taps. Taps only and Hardware page turn buttons only are unavailable until you choose another tap-zone preset. Invalid saved combinations fall back to Swipes and taps.
-  - Left / right follows the book's page progression; Reversed, Top / bottom and One-handed keep their logical back and forward actions. The title and bookmark corner keep their existing actions in every preset.
+  - Left / right follows the book's page progression. Reversed, Top / bottom and One-handed keep their logical back and forward actions. The title and both corner shortcuts work in every preset, including when page-turn taps are disabled.
 
 - Non-linear content starts on its own page: spine items marked `linear="no"`, footnote asides and footnote sections.
   - Page turns skip it. A link opens it, and page turns then stay in it until it ends. Page numbers and progress still count its pages.
@@ -104,7 +105,7 @@ In Chapters, tap the three dots beside Close for publisher navigation.
 - Tap a footnote reference or within its circular target to open its panel.
   - Only references narrower than their height get circular targets; wide footnote links keep their text-sized targets. Each circle is centered on its reference and has the same height as the link highlight rectangle. This gives narrow references extra space on either side.
   - Exact link text takes priority; overlapping footnote targets choose the nearest reference rectangle. Other links keep their text-sized targets for passage navigation or website confirmation.
-  - Direct taps take priority over page tap zones and the bookmark corner, including when page-turn taps are disabled. Taps outside these targets keep the configured page, menu and bookmark actions.
+  - Tappable links take priority over page tap zones and both corner shortcuts, including when page-turn taps are disabled.
   - Direct taps are inactive while reading controls are open or annotation mode is enabled. Long presses keep word selection, dictionary lookup and Follow link.
   - Highlight links remains available in all three modes unless hidden in Settings > System > User Interface > Hidden features.
 
